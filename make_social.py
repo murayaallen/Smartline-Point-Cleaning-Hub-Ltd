@@ -913,6 +913,360 @@ def profile(size, ring=True):
     return a
 
 
+
+# ------------------------------------------------------------------ launch + December 2026 set
+AREAS = ["Kasarani", "Roysambu", "Ruiru", "Thika Road", "Nairobi CBD", "Westlands", "Kiambu"]   # = the site's "Areas we serve"
+
+
+def pills(a, x, y, items, maxx=1020, size=18, icon="check"):
+    for it in items:
+        w = a.measure(it, "text", size) + 58
+        if x + w > maxx:
+            x, y = 60, y + 54
+        a.rrect((x, y, x + w, y + 42), 21, fill=WHITE, alpha=235)
+        a.rrect((x, y, x + w, y + 42), 21, outline=SKY200, width=1.4)
+        a.chip_icon(icon, x + 7, y + 7, 28, FRESH)
+        a.text((x + 44, y + 21), it, "text", size, TEXT, anchor="lm")
+        x += w + 10
+    return y + 42
+
+
+def pin_art(a, cx, cy, r):
+    """The office pin: seal-style rings, a dot field and the swoosh-gradient map pin."""
+    a.dots((cx - r * 1.5, cy - r * 1.2, cx + r * 1.5, cy + r * 1.2), alpha=34, step=24)
+    for k, al in ((1.25, 70), (0.95, 120), (0.66, 170)):
+        a.rrect((cx - r * k, cy - r * k, cx + r * k, cy + r * k), r * k, outline=SKY200, width=2, alpha=al)
+    a.shadow((cx - r * .5, cy - r * .5, cx + r * .5, cy + r * .5), r * .5, blur=22, offset=(0, 18), alpha=80)
+    a.chip_icon("map-pin", cx - r * .5, cy - r * .5, r, SWOOSH, NAVY)
+
+
+def flag_rule(a, x, y, w):
+    """A slim Kenyan-flag rule (black, red, green with white fimbriation) for the Jamhuri Day post."""
+    h = 7
+    for i, col in enumerate(((0, 0, 0), (187, 0, 0), (0, 106, 78))):
+        yy = y + i * (h + 3)
+        a.rrect((x, yy, x + w, yy + h), 3.5, fill=col)
+
+
+def post_live():
+    a = Art(1080, 1080)
+    a.fresh_bg(SKY100, WHITE, strength=1.25)
+    fizz(a, 201, 12, (0, 120, 1080, 940), 5)
+    header(a, tag="Now live")
+    a.label(60, 176, "Our new website")
+    a.text((58, 214), "Now online.", "display", 84, NAVY)
+    a.gtext((58, 300), "Book in two steps.", "display", 84, DEEP)
+    a.para(60, 410, "13 services, our guarantee, the clients we have served and a live map to the office.", "text", 23, TEXT2, 900, 1.35)
+    win = (100, 486, 980, 930)
+    a.shadow(win, 26, blur=30, offset=(0, 26), alpha=90)
+    a.rrect(win, 26, fill=WHITE)
+    a.photo(photo("unsplash-vrNujj2iGGY.jpg"), (100, 540, 980, 930), r=26, focal=(.5, .6), shadow=False)
+    a.rrect((100, 540, 980, 570), 0, fill=WHITE)                 # square off the photo's top corners
+    for i, col in enumerate((FLAME, SUN, (120, 200, 120))):
+        a.rrect((128 + i * 22, 506, 142 + i * 22, 520), 7, fill=col)
+    a.rrect((210, 498, 870, 528), 15, fill=SKY50)
+    a.rrect((210, 498, 870, 528), 15, outline=SKY200, width=1.2)
+    a.icon("shield-check", 226, 503, 20, INDIGO)
+    a.text((256, 513), "https://" + SITE, "text", 17, TEXT, anchor="lm")
+    badge(a, 132, 862, "Request a quote in two steps", "send", SWOOSH, NAVY, 18)
+    contact_band(a, 966)
+    return a
+
+
+def post_find_us():
+    a = Art(1080, 1080)
+    a.fresh_bg(SKY50, WHITE, aqua=(.95, .25), sun=(.05, .9), strength=1.2)
+    fizz(a, 211, 8, (0, 120, 1080, 940), 4)
+    header(a, tag="Find us")
+    pin_art(a, 830, 610, 150)
+    a.label(60, 190, "Visit or call")
+    a.text((58, 228), "ICIPE Road,", "display", 74, NAVY)
+    a.gtext((58, 306), "Kasarani.", "display", 74, DEEP)
+    a.para(60, 410, "Nairobi, just off Thika Road. Call or WhatsApp before you visit and we will guide you in.", "text", 24, TEXT2, 900, 1.4)
+    a.label(60, 540, "Areas we serve", AMBER_INK, 15)
+    pills(a, 60, 580, AREAS, maxx=600, size=19, icon="map-pin")
+    a.rrect((60, 790, 600, 890), 24, fill=WHITE, alpha=235)
+    a.rrect((60, 790, 600, 890), 24, outline=SKY200, width=1.4)
+    a.chip_icon("arrow-up-right", 80, 812, 56, SWOOSH, NAVY)
+    a.text((156, 818), "LIVE MAP AND DIRECTIONS", "label", 13, AMBER_INK, track=.14)
+    a.text((156, 842), SITE + "/contact", "text", 20, NAVY)
+    contact_band(a, 966)
+    return a
+
+
+def post_jamhuri():
+    a = Art(1080, 1080)
+    a.fresh_bg(WHITE, SKY50, aqua=(.9, .9), sun=(.1, .1), strength=1.1)
+    fizz(a, 221, 6, (0, 120, 1080, 400), 4)
+    fizz(a, 222, 4, (0, 830, 1080, 950), 2)
+    header(a, tag="12 December")
+    sl = seal(230)
+    a.layer(sl, (425, 160))
+    a.text((540, 440), "Happy", "display", 92, NAVY, anchor="ma")
+    a.gtext((540, 534), "Jamhuri Day.", "display", 92, DEEP, anchor="ma")
+    flag_rule(a, 420, 660, 240)
+    a.para(540, 720, "From all of us at Smartline Point Cleaning Hub: celebrating Kenya, and every space that makes it home.",
+           "text", 25, TEXT2, 820, 1.42, anchor="ma")
+    contact_band(a, 966)
+    return a
+
+
+def post_festive():
+    a = Art(1080, 1080)
+    a.fresh_bg((255, 247, 232), WHITE, aqua=(1, .2), sun=(.1, .1), strength=1.1)
+    fizz(a, 231, 8, (40, 120, 1040, 620), 4)
+    header(a, tag="Festive season")
+    a.photo(photo("unsplash-GliaHAJ3_5A.jpg"), (60, 140, 1020, 560), r=40, ring=SKY200)
+    badge(a, 84, 498, "Before the guests arrive", "calendar-clock", SWOOSH, NAVY)
+    a.label(60, 606, "Deep cleaning · Nairobi & Kiambu", AMBER_INK, 15)
+    a.text((58, 642), "Hosting this", "display", 62, NAVY)
+    a.gtext((58, 706), "festive season?", "display", 62, DEEP)
+    a.para(60, 792, "Kitchens, living rooms, sofas and washrooms deep-cleaned before the guests arrive.", "text", 23, TEXT2, 940, 1.38)
+    pills(a, 60, 866, ["Deep cleaning", "Sofa & upholstery", "Kitchens & washrooms"])
+    contact_band(a, 966)
+    return a
+
+
+def post_christmas():
+    a = Art(1080, 1080)
+    a.fresh_bg(SKY100, WHITE, aqua=(.1, .1), sun=(.9, .9), strength=1.3)
+    fizz(a, 241, 10, (0, 110, 1080, 410), 8)
+    fizz(a, 242, 5, (0, 800, 1080, 950), 4)
+    header(a, tag="25 December")
+    mk = logo("mark", 210)
+    a.layer(mk, (540 - mk.size[0] / K / 2, 160))
+    a.text((540, 430), "Merry", "display", 104, NAVY, anchor="ma")
+    a.gtext((540, 534), "Christmas.", "display", 104, DEEP, anchor="ma")
+    a.para(540, 690, "Wishing you a joyful, restful festive season, from all of us at Smartline Point Cleaning Hub.",
+           "text", 26, TEXT2, 800, 1.42, anchor="ma")
+    contact_band(a, 966)
+    return a
+
+
+def post_new_year():
+    a = Art(1080, 1080)
+    a.fresh_bg()
+    fizz(a, 251, 9, (40, 120, 1040, 620), 5)
+    header(a, tag="01 January")
+    a.photo(photo("unsplash-7NvBEeHDY7M.jpg"), (60, 140, 1020, 560), r=40, ring=SKY200)
+    badge(a, 84, 498, "Start the year spotless", "badge-check", SWOOSH, NAVY)
+    a.label(60, 606, "Happy New Year", AMBER_INK, 15)
+    a.text((58, 642), "Fresh start,", "display", 66, NAVY)
+    a.gtext((58, 710), "2027.", "display", 66, DEEP)
+    a.para(60, 796, "Move-in, office and school cleans across Nairobi and Kiambu.", "text", 23, TEXT2, 940, 1.38)
+    pills(a, 60, 866, ["Move in / move out", "Office cleaning", "School cleaning"])
+    contact_band(a, 966)
+    return a
+
+
+def story_festive():
+    a = Art(1080, 1920)
+    a.photo(photo("unsplash-GliaHAJ3_5A.jpg"), (0, 0, 1080, 1100), r=0, shadow=False)
+    fade = np.tile(np.clip((np.arange(1920 * K) - 760 * K) / (360 * K), 0, 1)[:, None] * 255, (1, 1080 * K)).astype(np.uint8)
+    a.layer(Image.fromarray(np.dstack([np.full((1920 * K, 1080 * K), 255, np.uint8)] * 3 + [fade]), "RGBA"))
+    fizz(a, 261, 12, (0, 900, 1080, 1800), 6)
+    a.rrect((60, SAFE_TOP - 20, 60 + logo("lockup", 60).size[0] / K + 40, SAFE_TOP + 80), 30, fill=WHITE, alpha=235)
+    a.layer(logo("lockup", 60), (80, SAFE_TOP))
+    a.label(60, 1040, "Festive season")
+    a.text((60, 1090), "Guests", "display", 104, NAVY)
+    a.text((60, 1196), "coming?", "display", 104, NAVY)
+    a.gtext((60, 1302), "Deep clean first.", "display", 96, DEEP)
+    a.para(60, 1440, "Kitchens, sofas, washrooms and living rooms — ready before the guests arrive.", "text", 30, TEXT2, 900, 1.4)
+    a.fill_grad((60, 1560, 1020, 1660), SWOOSH, 100, r=50)
+    a.text((540, 1610), "WhatsApp " + PHONE, "display", 32, NAVY, anchor="mm")
+    return a
+
+
+def story_find_us():
+    a = Art(1080, 1920)
+    a.fresh_bg(SKY100, WHITE, strength=1.3)
+    fizz(a, 271, 14, (0, 200, 1080, 1800), 7)
+    lg = logo("lockup", 66)
+    a.layer(lg, (540 - lg.size[0] / K / 2, SAFE_TOP))
+    pin_art(a, 540, 640, 190)
+    a.label(380, 930, "Find us")
+    a.text((540, 990), "ICIPE Road,", "display", 104, NAVY, anchor="ma")
+    a.gtext((540, 1100), "Kasarani.", "display", 104, DEEP, anchor="ma")
+    a.para(540, 1240, "Nairobi, just off Thika Road. Serving Kasarani, Roysambu, Ruiru, Thika Road, the CBD, Westlands and Kiambu.",
+           "text", 30, TEXT2, 860, 1.4, anchor="ma")
+    a.fill_grad((180, 1530, 900, 1630), SWOOSH, 100, r=50)
+    a.text((540, 1580), "Call or WhatsApp " + PHONE, "display", 28, NAVY, anchor="mm")
+    return a
+
+
+# dated posting plan, December 2026 - January 2027 (DD/MM/YYYY). Each row: date, where, file, what.
+CALENDAR = [
+    ("Thu 03/12/2026", "Feed + Story + link post", "00-launch-december/01-website-live.jpg", "Our website is live"),
+    ("Sat 05/12/2026", "Feed", "01-feed-square/01-brand-where-cleanliness-meets-excellence.jpg", "Brand: where cleanliness meets excellence"),
+    ("Mon 07/12/2026", "Feed + LinkedIn", "01-feed-square/02-about-us.jpg", "About us"),
+    ("Wed 09/12/2026", "Feed + Story", "01-feed-square/03-clean-quality-guaranteed.jpg", "Clean Quality Guaranteed"),
+    ("Fri 11/12/2026", "Feed + Story", "00-launch-december/02-find-us-kasarani.jpg", "Find us: ICIPE Road, Kasarani"),
+    ("Sat 12/12/2026", "Feed + Status", "00-launch-december/03-jamhuri-day.jpg", "Happy Jamhuri Day"),
+    ("Mon 14/12/2026", "Feed + Story", "00-launch-december/04-festive-deep-clean.jpg", "Hosting this festive season? Deep clean"),
+    ("Wed 16/12/2026", "Feed", "01-feed-square/service-11-deep-cleaning.jpg", "Service: deep cleaning"),
+    ("Fri 18/12/2026", "Feed + Story", "01-feed-square/service-08-sofa-set-upholstery-cleaning.jpg", "Service: sofa set & upholstery"),
+    ("Mon 21/12/2026", "Instagram carousel + LinkedIn document", "02-instagram-carousel/slide-1.jpg", "13 services, one point of contact"),
+    ("Wed 23/12/2026", "Feed", "01-feed-square/service-05-residential-cleaning.jpg", "Service: residential cleaning"),
+    ("Fri 25/12/2026", "Feed + Status", "00-launch-december/05-merry-christmas.jpg", "Merry Christmas"),
+    ("Mon 28/12/2026", "Feed + LinkedIn", "01-feed-square/07-clients-served.jpg", "Clients we have served"),
+    ("Fri 01/01/2027", "Feed + Status", "00-launch-december/06-fresh-start-2027.jpg", "Fresh start, 2027"),
+    ("Sat 02/01/2027", "Feed + Story", "01-feed-square/service-07-move-in-move-out-cleaning.jpg", "Service: move in / move out"),
+    ("Mon 04/01/2027", "Feed + LinkedIn link", "04-link-posts/03-commercial-contracts.jpg", "Office & commercial contracts — back to work"),
+    ("Wed 06/01/2027", "Feed", "01-feed-square/service-03-school-cleaning.jpg", "Service: school cleaning — new term"),
+    ("Fri 08/01/2027", "Feed", "01-feed-square/05-how-we-work.jpg", "How we work: five steps"),
+]
+
+
+def emoji_free(t):
+    """Captions keep their emoji in the .txt/.md files; the PDF guide's font has none, so swap them out."""
+    t = t.replace("✅ ", "•  ").replace("→", "->")
+    return re.sub("[\U0001F000-\U0001FFFF\u2600-\u27BF\uFE0F\u200d]", "", t).replace("  \n", "\n").strip()
+
+
+def guide_pdf(entries, path):
+    """Client guide: cover, how to use, the dated calendar, then every captioned post with its caption."""
+    from reportlab.pdfgen import canvas as rl
+    from reportlab.lib.pagesizes import A4
+    from reportlab.lib.colors import Color
+    from reportlab.pdfbase import pdfmetrics
+    from reportlab.pdfbase.ttfonts import TTFont
+    from reportlab.platypus import Paragraph
+    from reportlab.lib.styles import ParagraphStyle
+    for nm, f in (("MD", "display"), ("MT", "text"), ("ML", "label")):
+        pdfmetrics.registerFont(TTFont(nm, os.path.join(CACHE, "mona-%s.ttf" % f)))
+    W, H = A4
+    M = 44
+    col = lambda c: Color(c[0] / 255, c[1] / 255, c[2] / 255)
+    c = rl.Canvas(path, pagesize=A4)
+    c.setTitle("Smartline Point Cleaning Hub - Social Media Pack")
+    c.setAuthor("Allen Muraya Maina")
+    lg = os.path.join(OUT, "05-covers-profile", "profile-picture-1080.png")
+    page = [0]
+
+    def para(txt, size=9, lead=13, color=TEXT2, fontn="MT"):
+        return Paragraph(txt, ParagraphStyle("p", fontName=fontn, fontSize=size, leading=lead, textColor=col(color)))
+
+    def frame(title):
+        page[0] += 1
+        c.setFillColor(col(SKY50)); c.rect(0, 0, W, H, stroke=0, fill=1)
+        c.drawImage(lg, M, H - 70, 34, 34, mask="auto")
+        c.setFont("MD", 12); c.setFillColor(col(NAVY)); c.drawString(M + 44, H - 52, "Smartline Point Cleaning Hub")
+        c.setFont("ML", 7.5); c.setFillColor(col(AMBER_INK)); c.drawRightString(W - M, H - 52, title.upper())
+        c.setFillColor(col(AMBER)); c.rect(M, H - 82, W - 2 * M, 2, stroke=0, fill=1)
+        c.setFont("MT", 7.5); c.setFillColor(col(MUTED))
+        c.drawString(M, 30, "Social media pack · prepared by Allen Muraya Maina · +254 792 507 750")
+        c.drawRightString(W - M, 30, "Page %d" % page[0])
+
+    # cover
+    page[0] += 1
+    c.setFillColor(col(WHITE)); c.rect(0, 0, W, H, stroke=0, fill=1)
+    c.setFillColor(col(SKY100)); c.rect(0, H - 285, W, 285, stroke=0, fill=1)
+    c.drawImage(lg, M, H - 130, 70, 70, mask="auto")
+    c.setFont("ML", 9); c.setFillColor(col(AMBER_INK)); c.drawString(M, H - 166, "SMARTLINE POINT CLEANING HUB LTD")
+    c.setFont("MD", 40); c.setFillColor(col(NAVY)); c.drawString(M, H - 214, "Social media pack")
+    c.setFont("MT", 13); c.setFillColor(col(TEXT2))
+    n_img = len([e for e in entries])
+    c.drawString(M, H - 242, "Website launch · December 2026 – January 2027")
+    c.drawString(M, H - 262, "Ready-to-post designs, captions, hashtags and a dated posting plan")
+    ov = os.path.join(OUT, "00-overview.jpg")
+    ow_, oh_ = Image.open(ov).size
+    box_w, box_h = W - 2 * M, (H - 300) - 100          # between the titles and the footer line
+    sc = min(box_w / ow_, box_h / oh_)
+    iw, ih = ow_ * sc, oh_ * sc
+    c.drawImage(ov, (W - iw) / 2, H - 300 - ih, iw, ih)
+    c.setFillColor(col(AMBER)); c.rect(M, 70, 30, 2, stroke=0, fill=1)
+    c.setFont("MT", 9); c.setFillColor(col(MUTED))
+    c.drawString(M, 54, "Prepared by Allen Muraya Maina  ·  Design. Code. Execute.  ·  %s" % "02/12/2026")
+    c.showPage()
+
+    # how to use
+    frame("How to use")
+    y = H - 120
+    c.setFont("MD", 20); c.setFillColor(col(NAVY)); c.drawString(M, y, "How to use this pack"); y -= 28
+    rows = [("00-launch-december", "1080 × 1080 · 1080 × 1920", "Launch, location and December greetings: post these first"),
+            ("01-feed-square", "1080 × 1080", "Instagram and Facebook feed, LinkedIn, WhatsApp chats"),
+            ("02-instagram-carousel", "1080 × 1350", "Upload the six slides together, in order"),
+            ("03-stories-status", "1080 × 1920", "Instagram / Facebook Stories, WhatsApp Status"),
+            ("04-link-posts", "1200 × 630", "LinkedIn and Facebook posts with the website link"),
+            ("05-covers-profile", "various", "Profile picture, Facebook cover, LinkedIn banner, X header")]
+    c.setFillColor(col(NAVY)); c.rect(M, y - 18, W - 2 * M, 18, stroke=0, fill=1)
+    c.setFont("ML", 7.5); c.setFillColor(col(WHITE))
+    c.drawString(M + 8, y - 12, "FOLDER"); c.drawString(M + 150, y - 12, "SIZE"); c.drawString(M + 260, y - 12, "WHERE IT GOES")
+    y -= 18
+    for i, (a1, a2, a3) in enumerate(rows):
+        if i % 2:
+            c.setFillColor(col(SKY100)); c.rect(M, y - 22, W - 2 * M, 22, stroke=0, fill=1)
+        c.setFont("MD", 8.6); c.setFillColor(col(NAVY)); c.drawString(M + 8, y - 15, a1)
+        c.setFont("MT", 8.4); c.setFillColor(col(TEXT2)); c.drawString(M + 150, y - 15, a2); c.drawString(M + 260, y - 15, a3)
+        y -= 22
+    y -= 26
+    tips = [
+        "<b>Captions.</b> Every image has a matching <b>.txt</b> file beside it with the caption, contact line and hashtags — open it, copy, paste.",
+        "<b>Link posts.</b> On LinkedIn and Facebook, paste the website address first so the platform shows the preview card, then attach the image.",
+        "<b>Stories and Status.</b> Add the link sticker (Instagram) or paste the address under the image (WhatsApp Status).",
+        "<b>Profiles.</b> Use the profile picture and covers on every page so the brand looks the same everywhere; put "
+        "smartlinepointcleaning.co.ke and +254 711 128736 in each bio.",
+        "<b>Photographs.</b> The photos illustrate the service. Do not caption them as Smartline jobs or teams; real job photos "
+        "can replace them as they are taken.",
+        "<b>Replies.</b> Answer comments and messages within one working day — the same promise the website makes.",
+    ]
+    for t in tips:
+        p = para(t, 9.4, 14)
+        _, h = p.wrap(W - 2 * M - 14, 1000)
+        c.setFillColor(col(AMBER)); c.circle(M + 3, y - 5, 2.2, stroke=0, fill=1)
+        p.drawOn(c, M + 14, y - h)
+        y -= h + 10
+    c.showPage()
+
+    # calendar
+    frame("Posting plan")
+    y = H - 120
+    c.setFont("MD", 20); c.setFillColor(col(NAVY)); c.drawString(M, y, "Posting plan — December to January"); y -= 18
+    c.setFont("MT", 9); c.setFillColor(col(TEXT2))
+    c.drawString(M, y, "Three posts a week, timed to the season. After 08/01/2027: one service spotlight a week, alternating with the brand posts.")
+    y -= 22
+    c.setFillColor(col(NAVY)); c.rect(M, y - 18, W - 2 * M, 18, stroke=0, fill=1)
+    c.setFont("ML", 7.5); c.setFillColor(col(WHITE))
+    c.drawString(M + 8, y - 12, "DATE"); c.drawString(M + 98, y - 12, "POST"); c.drawString(M + 300, y - 12, "WHERE"); c.drawString(M + 440, y - 12, "FILE")
+    y -= 18
+    for i, (d, where, fn, what) in enumerate(CALENDAR):
+        if i % 2:
+            c.setFillColor(col(SKY100)); c.rect(M, y - 30, W - 2 * M, 30, stroke=0, fill=1)
+        c.setFont("MD", 8.4); c.setFillColor(col(NAVY)); c.drawString(M + 8, y - 18, d)
+        c.setFont("MT", 8.4); c.setFillColor(col(TEXT)); c.drawString(M + 98, y - 18, what)
+        c.setFont("MT", 7.6); c.setFillColor(col(TEXT2)); c.drawString(M + 300, y - 18, where[:30])
+        thumb = os.path.join(OUT, fn)
+        c.drawImage(thumb, M + 440, y - 27, 24, 24 * Image.open(thumb).size[1] / Image.open(thumb).size[0] if "story" not in fn else 24)
+        y -= 30
+    c.showPage()
+
+    # captions, three per page
+    per = 3
+    for k in range(0, len(entries), per):
+        frame("Captions")
+        y = H - 104
+        for fn, title, body, tags in entries[k:k + per]:
+            img = os.path.join(OUT, fn)
+            iw0, ih0 = Image.open(img).size
+            tw = 150
+            th = min(200, tw * ih0 / iw0)
+            tw = th * iw0 / ih0
+            c.drawImage(img, M, y - th, tw, th)
+            x = M + 168
+            c.setFont("MD", 12.5); c.setFillColor(col(NAVY)); c.drawString(x, y - 12, title)
+            c.setFont("ML", 7); c.setFillColor(col(AMBER_INK)); c.drawString(x, y - 26, fn.upper())
+            txt = emoji_free(body).replace("&", "&amp;").replace("\n", "<br/>")
+            txt += "<br/><br/>Call or WhatsApp %s · %s<br/><font color='#2F2483'>%s</font>" % (PHONE, SITE, tags)
+            p = para(txt, 8.6, 12.2)
+            _, h = p.wrap(W - M - x, 1000)
+            p.drawOn(c, x, y - 36 - h)
+            y -= max(th, 36 + h) + 26
+            c.setStrokeColor(col(LINE)); c.setLineWidth(.6); c.line(M, y + 13, W - M, y + 13)
+        c.showPage()
+    c.save()
+    return page[0]
+
+
 # ------------------------------------------------------------------ captions
 TAGS_CORE = "#Smartline #CleaningServices #Nairobi #Kenya #CleaningCompany #Kasarani"
 TAGS = {
@@ -929,20 +1283,19 @@ def captions(entries):
              "Generated by `make_social.py` from the same copy as the website. Paste the caption with each image.",
              "All photos are licensed stock or brand graphics: **they illustrate the service — never caption them as",
              "Smartline jobs, teams or client sites.** Swap in real job photos as the client supplies them.",
-             "Posts that send people to the website go out **after the domain is live** (launch posts on go-live day).", "",
+             "The website is live at %s. Every image has its caption beside it as a .txt file." % SITE, "",
              "| Folder | Size | Where it goes |", "|---|---|---|",
+             "| `00-launch-december` | 1080×1080, 1080×1920 | Launch, location and December greetings — post these first |",
              "| `01-feed-square` | 1080×1080 | Instagram and Facebook feed, LinkedIn, WhatsApp chats |",
              "| `02-instagram-carousel` | 1080×1350 | Instagram carousel (upload the six slides in order) — also works on LinkedIn as a document |",
              "| `03-stories-status` | 1080×1920 | Instagram and Facebook Stories, WhatsApp Status, TikTok photo posts |",
              "| `04-link-posts` | 1200×630 | LinkedIn and Facebook link posts, X |",
              "| `05-covers-profile` | various | Facebook cover, LinkedIn banner, X header, profile pictures |", ""]
-    lines += ["## Four-week launch calendar", "",
-              "| Week | Mon | Wed | Fri | Stories / Status |", "|---|---|---|---|---|",
-              "| 1 — launch | Website launch (link post + story) | Brand: Where cleanliness meets excellence | About us | Launch, Services, Quote |",
-              "| 2 — trust | Clean Quality Guaranteed | Commercial cleaning | Training record | Guarantee, Commercial |",
-              "| 3 — homes | Residential cleaning | Carousel: 13 services | Move in / move out | Residential, Apartment |",
-              "| 4 — specialist | Post-construction cleaning | How we work | Clients served | Post-construction, Deep |",
-              "", "After week 4: one service spotlight a week (all 13 are ready), alternating with the reasons, schedules and contact posts.", ""]
+    lines += ["## Posting plan — December 2026 to January 2027", "",
+              "| Date | Post | Where | File |", "|---|---|---|---|"]
+    lines += ["| %s | %s | %s | `%s` |" % (d, what, where, fn) for d, where, fn, what in CALENDAR]
+    lines += ["", "After 08/01/2027: one service spotlight a week (all 13 are ready), alternating with the reasons, "
+              "schedules and contact posts.", ""]
     lines.append("## Captions")
     for fn, title, body, tags in entries:
         lines += ["", "### %s" % title, "`%s`" % fn, "", body, "", CTA, "", tags]
@@ -961,6 +1314,32 @@ def main():
         made.append(path)
         if title:
             entries.append((rel.replace("\\", "/"), title, body, tags))
+            with open(os.path.splitext(path)[0] + ".txt", "w", encoding="utf-8") as f:   # copy-paste caption
+                f.write("%s\n\n%s\n\n%s\n" % (body, CTA, tags))
+
+    ld = "00-launch-december"
+    put(post_live(), os.path.join(ld, "01-website-live.jpg"), "Launch — our website is live",
+        "Our new website is live! 🎉\n\nSee all 13 services, our Clean Quality Guarantee, the clients we have served and a live map "
+        "to our office on ICIPE Road — and request a quote in two steps.", TAGS_CORE + " #NewWebsite")
+    put(post_find_us(), os.path.join(ld, "02-find-us-kasarani.jpg"), "Find us — ICIPE Road, Kasarani",
+        "Find us on ICIPE Road, Kasarani — just off Thika Road. 📍\n\nWe serve Kasarani, Roysambu, Ruiru, Thika Road, Nairobi CBD, "
+        "Westlands and Kiambu. Call or WhatsApp before you visit and we will guide you in.", TAGS_CORE + " #ThikaRoad #Roysambu #Ruiru")
+    put(post_jamhuri(), os.path.join(ld, "03-jamhuri-day.jpg"), "Jamhuri Day — 12 December",
+        "Happy Jamhuri Day, Kenya! 🇰🇪\n\nFrom all of us at Smartline Point Cleaning Hub: celebrating our country, and every "
+        "space that makes it home.", TAGS_CORE + " #JamhuriDay #Kenya")
+    put(post_festive(), os.path.join(ld, "04-festive-deep-clean.jpg"), "Festive season — deep clean",
+        "Hosting this festive season? 🎄\n\nKitchens, living rooms, sofas and washrooms deep-cleaned before the guests arrive. "
+        "Book your slot early — call or WhatsApp for a free quote.", TAGS_CORE + " #DeepCleaning #FestiveSeason #NairobiHomes")
+    put(post_christmas(), os.path.join(ld, "05-merry-christmas.jpg"), "Christmas — 25 December",
+        "Merry Christmas! ✨\n\nWishing you a joyful, restful festive season, from all of us at Smartline Point Cleaning Hub.",
+        TAGS_CORE + " #MerryChristmas")
+    put(post_new_year(), os.path.join(ld, "06-fresh-start-2027.jpg"), "New Year — fresh start 2027",
+        "Happy New Year! Fresh start, 2027. ✨\n\nNew home, new office or a new school term: move-in, office and school cleans "
+        "across Nairobi and Kiambu. Book early in January.", TAGS_CORE + " #NewYear2027 #MoveIn #OfficeCleaning")
+    put(story_festive(), os.path.join(ld, "07-story-festive-deep-clean.jpg"), "Story — festive deep clean",
+        "Guests coming? Deep clean first. 🎄 Tap to WhatsApp for a free quote.", TAGS_CORE + " #FestiveSeason")
+    put(story_find_us(), os.path.join(ld, "08-story-find-us.jpg"), "Story — find us",
+        "Find us on ICIPE Road, Kasarani — serving Nairobi and Kiambu. 📍", TAGS_CORE)
 
     sq = "01-feed-square"
     put(post_brand(), os.path.join(sq, "01-brand-where-cleanliness-meets-excellence.jpg"), "Brand — Where cleanliness meets excellence",
@@ -974,7 +1353,7 @@ def main():
         "Our promise: if something is missed, tell us within 24 hours and we come back and re-clean it — no argument, no extra charge. "
         "Every account has a named supervisor, and every visit is checked against the written scope.", TAGS_CORE + " #QualityGuaranteed")
     put(post_why(), os.path.join(sq, "04-why-smartline.jpg"), "Why Smartline — six reasons",
-        "Six reasons clients stay with Smartline:\n✅ Flexible scheduling\n✅ Qualified cleaners\n✅ Trustworthy and friendly\n"
+        "Six reasons clients choose Smartline:\n✅ Flexible scheduling\n✅ Qualified cleaners\n✅ Trustworthy and friendly\n"
         "✅ Affordable\n✅ Keen on details\n✅ Quality results", TAGS_CORE)
     put(post_process(), os.path.join(sq, "05-how-we-work.jpg"), "How we work — five steps",
         "From first call to a standard that holds: site visit → scope and quote → team assigned → supervised clean → review. "
@@ -1041,7 +1420,18 @@ def main():
         f.write(captions(entries))
     overview(made)
     verify(entries)
-    print("social pack: %d images in %s" % (len(made), OUT))
+    guide = os.path.join(OUT, "Smartline - Social Media Pack Guide.pdf")
+    pages = guide_pdf(entries, guide)
+    os.makedirs(os.path.join(ROOT, "dist"), exist_ok=True)
+    zp = os.path.join(ROOT, "dist", "Smartline - Social Media Pack.zip")
+    import zipfile
+    with zipfile.ZipFile(zp, "w", zipfile.ZIP_DEFLATED) as z:
+        for base, _, names in os.walk(OUT):
+            for n in sorted(names):
+                full = os.path.join(base, n)
+                z.write(full, os.path.join("Smartline Social Media Pack", os.path.relpath(full, OUT)))
+    print("social pack: %d images, %d captions, guide %d pages -> %s" % (len(made), len(entries), pages, OUT))
+    print("handover zip: %s (%.1f MB)" % (zp, os.path.getsize(zp) / 1e6))
 
 
 def overview(paths):
@@ -1066,11 +1456,17 @@ def verify(entries):
     errs = []
     if "fumigat" in text:
         errs.append("fumigation appears in a caption")
-    for bad in ("our team at work", "our job", "testimonial", "5-star", "%", "happy clients"):
+    for bad in ("our team at work", "our job", "testimonial", "5-star", "%", "happy clients", "clients stay",
+                "trusted by", "current clients"):
         if bad in text:
             errs.append("caption contains '%s'" % bad)
     if len([e for e in entries if e[0].startswith("01-feed-square/service-")]) != 13:
         errs.append("expected 13 service spotlights")
+    for d, _, fn, _ in CALENDAR:
+        if not os.path.isfile(os.path.join(OUT, fn)):
+            errs.append("calendar %s points at a missing file %s" % (d, fn))
+        if not re.fullmatch(r"[A-Z][a-z]{2} \d{2}/\d{2}/\d{4}", d):
+            errs.append("calendar date %r is not 'Day DD/MM/YYYY'" % d)
     if errs:
         raise SystemExit("social verify FAILED:\n  " + "\n  ".join(errs))
 

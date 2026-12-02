@@ -471,6 +471,19 @@ third that is striking"; "where did the loading screen with the logo and company
   9 pages while scrolling (desktop + phone). Lighthouse (local, compressed): phone perf 96–97, desktop
   97–100; accessibility, best practices and SEO 100 on all ten runs.
 
+## Social media — launch + December campaign (02/12/2026)
+`python make_social.py` now builds **54 images** (46 from v7 + 8 new in `social/00-launch-december/`): website live,
+Find us (ICIPE Road, Kasarani + the site's service areas + live-map link), Jamhuri Day (slim Kenyan-flag rule),
+festive deep clean, Christmas, Fresh start 2027, and festive + find-us stories. Also:
+- **Dated posting plan** `CALENDAR` (Thu 03/12/2026 → Fri 08/01/2027, three posts a week, seasonal) — in
+  CAPTIONS.md and the guide; `verify()` fails if a calendar row points at a missing file or a date is not `Day DD/MM/YYYY`.
+- Every captioned image gets a **`.txt` caption beside it** (caption + call/WhatsApp line + hashtags) for copy-paste.
+- **Client guide** `social/Smartline - Social Media Pack Guide.pdf` (18 pages: cover, how to use, posting plan with
+  thumbnails, every post with its caption; emoji stripped in the PDF only) and handover zip
+  **`dist/Smartline - Social Media Pack.zip`** (both gitignored — rebuild any time).
+- Fixed: the "Why Smartline" caption said "clients **stay**" → "choose"; verify now bans "clients stay", "trusted by",
+  "current clients".
+
 ## Open
 - Client: sign-off on drafted copy (13 services, 20 FAQs, re-clean promise, standards,
   areas, privacy retention) — all listed in `CLIENT-REVIEW.md`. None blocks launch.
